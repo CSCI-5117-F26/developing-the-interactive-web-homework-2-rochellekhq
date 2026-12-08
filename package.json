@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "better-auth": "^1.7.30",
+    "mongodb": "^7.10.0"
+  }
+}
