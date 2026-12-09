@@ -37,6 +37,7 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
-		"@better-auth/mongo-adapter": "^1.7.30"
+		"@better-auth/mongo-adapter": "^1.7.30",
+		"mongodb": "^7.10.0"
 	}
 }
