@@ -1,6 +1,6 @@
-import type {PageServerLoad} from './$types';
-import { redirect } from '@sveltejs/kit';
-import { getUserToDos } from '#lib/server/repositories/todos.ts';
+import type {PageServerLoad, Actions} from './$types';
+import { fail, redirect } from '@sveltejs/kit';
+import { getUserToDos, createToDo } from '#lib/server/repositories/todos.ts';
 import { dbPromise } from '#lib/server/mongodb.ts';
 
 export const load : PageServerLoad = async({locals}) => {
@@ -9,7 +9,8 @@ export const load : PageServerLoad = async({locals}) => {
         redirect(303, '/');
     }
 
-    const toDos = await getUserToDos(user.id);
+    const db = await dbPromise;
+    const toDos = await getUserToDos(locals.user.id);
 
     return {
         toDos: toDos
@@ -22,4 +23,23 @@ export const load : PageServerLoad = async({locals}) => {
                     createdAt: toDo.createdAt.toISOString()
                 }))
     };
+}
+
+export const actions: Actions = {
+    create: async({request, locals}) => {
+        const data = await request.formData();
+        const text = data.get('text')?.toString().trim();
+
+        if(!text) {
+            return fail(400, {
+                message: 'Enter a To Do item!'
+            });
+        }
+
+        await createToDo(locals.user.id, text, text);
+
+        return {
+            success: true
+        };
+    }
 }

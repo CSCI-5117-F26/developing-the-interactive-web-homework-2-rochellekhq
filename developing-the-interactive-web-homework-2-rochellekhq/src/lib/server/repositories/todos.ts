@@ -47,3 +47,16 @@ export async function completeToDo(toDoId: string, userId: string){
         }
     })
 }
+
+export async function deleteToDo(userId: string, id: string) {
+    if (!ObjectId.isValid(id)) {
+        return false;
+    }
+
+    const db = await dbPromise;
+
+    const result = await db.collection('toDos').deleteOne({
+        _id: new ObjectId(id),
+        userId
+    });
+}
