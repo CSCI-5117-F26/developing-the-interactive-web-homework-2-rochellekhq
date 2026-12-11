@@ -7,10 +7,10 @@ async function getCollection() {
     return db.collection<toDo>('todos');
 }
 
-export async function getUserToDos(userId: string) {
+export async function getUserToDos(userId: string, complete: boolean) {
     const collection = await getCollection();
     return collection
-        .find({userId})
+        .find({userId, complete})
         .sort({createdAt: -1})
         .toArray();
 }

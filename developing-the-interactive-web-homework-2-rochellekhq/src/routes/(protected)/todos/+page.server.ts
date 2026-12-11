@@ -10,7 +10,7 @@ export const load : PageServerLoad = async({locals}) => {
     }
 
     const db = await dbPromise;
-    const toDos = await getUserToDos(locals.user.id);
+    const toDos = await getUserToDos(locals.user.id, false);
 
     return {
         toDos: toDos

@@ -46,7 +46,7 @@ export const actions: Actions = {
             return fail(404, {message: 'To-Do item not found.'});
         }
 
-        redirect(303, 'toDos');
+        redirect(303, '/todos');
     }
 }
 

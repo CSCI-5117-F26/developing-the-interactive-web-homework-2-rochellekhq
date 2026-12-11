@@ -5,7 +5,7 @@
 <h1>My Task List</h1>
 
 <form method = "POST" action = "?/create">
-    <input type="text" name = "text" placeholder="Enter a task" required/>
+    <input type="text" name = "title" placeholder="Enter a task" required/>
     <button type="submit">Add task</button>
 </form>
 
