@@ -10,13 +10,12 @@ Please fill out all of the following sections to help us grade your submission:
 * Hui Qin Rochelle Kwang, kwang008@umn.edu
 
 ## Link to Site
-
-<https://TODO.com/>
+<https://developing-the-interactive-web-home-delta.vercel.app/>
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: [no]
+* I completed the challenge task: [no]
 
 
 ## Any Extra Notes?

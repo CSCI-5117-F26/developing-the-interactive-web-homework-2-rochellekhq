@@ -2,6 +2,7 @@
     let {data} = $props();
 </script>
 
+<h1>Stars in the Sky</h1>
 {#if data.toDos.length === 0}
     <span>No completed tasks.</span>
 {:else}

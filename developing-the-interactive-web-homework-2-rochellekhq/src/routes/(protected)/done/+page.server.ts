@@ -4,7 +4,6 @@ import { fail } from '@sveltejs/kit'
 
 export const load: PageServerLoad = async({locals}) => {
     const toDos = await getUserToDos(locals.user.id, true);
-
     return {
         toDos: toDos.map((toDo) => ({
             id: toDo._id.toString(),
