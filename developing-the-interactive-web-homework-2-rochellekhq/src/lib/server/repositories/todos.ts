@@ -15,13 +15,25 @@ export async function getUserToDos(userId: string) {
         .toArray();
 }
 
-export async function createToDo(userId: string, title: string, description: string, categoryId: ObjectId | null = null){
+export async function getToDo(userId: string, id: string) {
+    if (!ObjectId.isValid(id)) { 
+        return null;
+    }
+
+    const db = await dbPromise;
+    const collection = await getCollection();
+    return collection.findOne({
+        _id: new ObjectId(id),
+        userId
+    });
+}
+
+export async function createToDo(userId: string, title: string, categoryId: ObjectId | null = null){
     const collection = await getCollection();
     const curr_date = new Date();
     const to_do: toDo = {
         userId,
         title,
-        description,
         complete: false,
         createdAt: curr_date,
         updatedAt: curr_date
@@ -54,9 +66,33 @@ export async function deleteToDo(userId: string, id: string) {
     }
 
     const db = await dbPromise;
+    const collection = await getCollection()
 
-    const result = await db.collection('toDos').deleteOne({
+    const result = collection.deleteOne({
         _id: new ObjectId(id),
         userId
     });
+}
+
+export async function updateToDo(userId: string, id: string, title: string, complete: boolean) {
+    if (!ObjectId.isValid(id)){
+        return false;
+    }
+
+    const db = await dbPromise;
+    const collection = await getCollection();
+    const result = collection.updateOne(
+        {
+            _id: new ObjectId(id),
+            userId
+        },
+        {
+            $set: {
+                title,
+                complete,
+                updatedAt: new Date()
+            }
+        }
+    );
+    return (await result).matchedCount === 1;
 }

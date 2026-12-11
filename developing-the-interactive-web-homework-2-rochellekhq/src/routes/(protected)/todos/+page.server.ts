@@ -18,7 +18,6 @@ export const load : PageServerLoad = async({locals}) => {
                 .map((toDo) => ({
                     id: toDo._id.toString(),
                     title: toDo.title,
-                    description: toDo.description,
                     complete: toDo.complete,
                     createdAt: toDo.createdAt.toISOString()
                 }))
@@ -28,15 +27,15 @@ export const load : PageServerLoad = async({locals}) => {
 export const actions: Actions = {
     create: async({request, locals}) => {
         const data = await request.formData();
-        const text = data.get('text')?.toString().trim();
+        const title = data.get('title')?.toString().trim();
 
-        if(!text) {
+        if(!title) {
             return fail(400, {
                 message: 'Enter a To Do item!'
             });
         }
 
-        await createToDo(locals.user.id, text, text);
+        await createToDo(locals.user.id, title);
 
         return {
             success: true

@@ -1,7 +1,7 @@
 <script lang="ts">
     import {authClient} from '#lib/auth-client.ts';
 
-    let loading = false;
+    let loading = $state(false);
 
     async function login() {
         loading = true;

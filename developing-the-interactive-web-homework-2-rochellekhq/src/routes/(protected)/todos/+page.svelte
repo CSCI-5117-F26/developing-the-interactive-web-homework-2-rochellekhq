@@ -19,7 +19,7 @@
     <ul>
         {#each data.toDos as toDo}
             <li>
-                {toDo.description}
+                {toDo.title}
                 <a href={`/todo/${toDo.id}`}>View/Edit</a>
             </li>
         {/each}
