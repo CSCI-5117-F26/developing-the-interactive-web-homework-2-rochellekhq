@@ -16,13 +16,13 @@
 </script>
 
 <svelte:head>
-    <title>Do a Task, Light a Star</title>
+    <title>★ Complete a Task, Light a Star ★</title>
 </svelte:head>
 
 <main>
-    <h1> ★ Do a Task, Light a Star ★</h1>
+    <h1> ★ Complete a Task, Light a Star ★</h1>
     <span>Every task that gets completed earns you a twinkle in the sky.</span>
-    <button onclick = {login} disabled = {loading}>{loading ? '...Creating your sky...' : 'Sign In with Google'}</button>
+    <button onclick = {login} disabled = {loading}>{loading ? '... Creating your sky ...' : 'Sign In with Google'}</button>
 </main>
 
 <style>

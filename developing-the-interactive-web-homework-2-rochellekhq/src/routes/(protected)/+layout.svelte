@@ -12,7 +12,7 @@
 
 
     <header>
-        <a href="/todos" class="header-title">★ Do a Task, Light a Star ★</a>
+        <a href="/todos" class="header-title">★ Complete a Task, Light a Star ★</a>
         <div class="user-info">
             <span>
                 Welcome, {data.user.name}!
