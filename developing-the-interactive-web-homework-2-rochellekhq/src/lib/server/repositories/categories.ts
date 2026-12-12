@@ -8,8 +8,8 @@ async function getCollection() {
 }
 
 export async function getUserCategories(userId: string) {
-    const collection = await getCollection();
-    return collection
+    const catCollection = await getCollection();
+    return catCollection
         .find({userId})
         .sort({name: 1})
         .toArray();
@@ -21,22 +21,22 @@ export async function getCategory(userId: string, categoryId: string) {
     }
 
     const db = await dbPromise;
-    const collection = await getCollection();
-    return collection.findOne({
+    const catCollection = await getCollection();
+    return catCollection.findOne({
         _id: new ObjectId(categoryId),
         userId
     });
 }
 
-export async function createToDo(userId: string, categoryName: string){
-    const collection = await getCollection();
+export async function createCategory(userId: string, categoryName: string){
+    const catCollection = await getCollection();
     const curr_date = new Date();
     const checkName = categoryName;
     if (!checkName){
         throw new Error('Name cannot be empty');
     }
 
-    const existing = await collection.findOne({userId, name: checkName});
+    const existing = await catCollection.findOne({userId, name: checkName});
     if (existing) {
         throw new Error('Pre-existing category!');
     }
@@ -47,7 +47,7 @@ export async function createToDo(userId: string, categoryName: string){
         name: categoryName,
         createdAt: curr_date,
     };
-    return collection.insertOne(cat);
+    return catCollection.insertOne(cat);
 }
 
 
@@ -57,9 +57,9 @@ export async function deleteCategory(userId: string, categoryId: string) {
     }
 
     const db = await dbPromise;
-    const collection = await getCollection()
+    const catCollection = await getCollection()
 
-    const result = collection.deleteOne({
+    const result = catCollection.deleteOne({
         _id: new ObjectId(categoryId),
         userId
     });
@@ -72,8 +72,8 @@ export async function updateToDo(userId: string, id: string, title: string, comp
     }
 
     const db = await dbPromise;
-    const collection = await getCollection();
-    const result = collection.updateOne(
+    const catCollection = await getCollection();
+    const result = catCollection.updateOne(
         {
             _id: new ObjectId(id),
             userId
