@@ -8,7 +8,7 @@
         <label for="text">To Do</label>
 
         <span>
-            <input class = "single-item-input" id = "text" type="text" name="title" value={data.toDo.title} required/>
+            <textarea class = "single-item-input" id = "text" name="title" value={data.toDo.title} required></textarea>
         </span>
 
         <label>

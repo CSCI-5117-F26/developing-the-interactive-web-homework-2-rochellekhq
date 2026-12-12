@@ -18,7 +18,13 @@
                 Welcome, {data.user.name}!
             </span>
 
-            <button onclick={() => authClient.signOut()}>
+            <button type = "button" onclick={() => authClient.signOut({
+                fetchOptions: {
+                    onSuccess: () => {
+                        window.location.assign('/');
+                    }
+                }
+            })}>
                 Log Out
             </button>
         </div>
@@ -77,6 +83,17 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        margin-right: 5px;
+    }
+
+    main :global(.complete-list-item >.task-title) {
+        display: inline-block;
+        max-width: min(30%);
+        vertical-align: bottom;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-right: 5px;
     }
 
     main :global(.single-item) {
@@ -85,15 +102,34 @@
     }
 
     main :global(.single-item-input) {
-        width: 40%;
+        width: 35%;
         text-wrap: wrap;
         align-self: center;
         margin: 1% 0;
+        background-color: #111827;
+		color: white;
+		border: 1px solid #64748b;
+		border-radius: 6px;
+		padding: 10px;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     main :global(.single-item-button) {
         width: 30%;
         align-self: center;
+    }
+
+    main :global(.complete-list-item) {
+        display: inline-flex;
+        width: min(36rem, calc(100% - 2rem));
+        justify-content: center;
+        align-items: center;
+        vertical-align: middle;
+        gap: 12px;
+    }
+
+    main :global(.complete-list-item > .task-title) {
+        max-width: 50%;
     }
 
     header {

@@ -5,7 +5,7 @@
 <h1>My Task List</h1>
 
 <form class = "single-item" method = "POST" action = "?/create">
-    <input class = "single-item-input" type="text" name = "title" placeholder="Enter a task" required/>
+    <textarea name = "title" class = "input single-item-input" rows = "2" placeholder = "Enter a task" required> </textarea>
     <button class = "single-item-button" type="submit">Add task</button>
 </form>
 

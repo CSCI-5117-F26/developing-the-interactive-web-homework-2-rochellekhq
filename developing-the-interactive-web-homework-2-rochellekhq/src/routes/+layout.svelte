@@ -34,7 +34,7 @@
 	:global(input) {
 		background-color: #111827;
 		color: white;
-		border: 1px solide #64748b;
+		border: 1px solid #64748b;
 		border-radius: 6px;
 		padding: 10px;
 	}

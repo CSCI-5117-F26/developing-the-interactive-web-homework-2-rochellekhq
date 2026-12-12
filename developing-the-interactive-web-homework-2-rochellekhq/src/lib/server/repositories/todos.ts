@@ -72,6 +72,7 @@ export async function deleteToDo(userId: string, id: string) {
         _id: new ObjectId(id),
         userId
     });
+    return 1;
 }
 
 export async function updateToDo(userId: string, id: string, title: string, complete: boolean) {
