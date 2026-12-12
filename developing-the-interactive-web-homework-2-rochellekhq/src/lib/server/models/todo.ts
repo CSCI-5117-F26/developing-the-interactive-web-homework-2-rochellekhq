@@ -7,4 +7,5 @@ export interface toDo {
     complete: boolean;
     createdAt: Date;
     updatedAt: Date;
+    categoryId?: ObjectId | null;
 }
