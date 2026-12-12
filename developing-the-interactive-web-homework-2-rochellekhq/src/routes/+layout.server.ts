@@ -4,7 +4,7 @@ import { getUserToDos } from "#lib/server/repositories/todos.ts";
 
 export const load: LayoutServerLoad = async({locals}) => {
     if (!locals.user) {
-        redirect(303, '/');
+        return {user: null, completedToDos: []};
     }
 
     const completedToDos = await getUserToDos(locals.user.id, true);
