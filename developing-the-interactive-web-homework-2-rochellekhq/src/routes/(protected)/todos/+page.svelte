@@ -4,9 +4,9 @@
 
 <h1>My Task List</h1>
 
-<form method = "POST" action = "?/create">
-    <input type="text" name = "title" placeholder="Enter a task" required/>
-    <button type="submit">Add task</button>
+<form class = "single-item" method = "POST" action = "?/create">
+    <input class = "single-item-input" type="text" name = "title" placeholder="Enter a task" required/>
+    <button class = "single-item-button" type="submit">Add task</button>
 </form>
 
 {#if form?.message}
@@ -19,7 +19,9 @@
     <ul>
         {#each data.toDos as toDo}
             <li>
-                {toDo.title}
+                <span class = "task-title">
+                    {toDo.title}
+                </span>
                 <a href={`/todo/${toDo.id}`}>View/Edit</a>
             </li>
         {/each}

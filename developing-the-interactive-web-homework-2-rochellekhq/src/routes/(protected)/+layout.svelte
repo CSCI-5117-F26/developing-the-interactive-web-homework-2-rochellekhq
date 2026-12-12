@@ -70,6 +70,32 @@
         padding-inline-start: 0;
     }
 
+    main :global(.task-title) {
+        display: inline-block;
+        max-width: min(30%);
+        vertical-align: bottom;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    main :global(.single-item) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    main :global(.single-item-input) {
+        width: 40%;
+        text-wrap: wrap;
+        align-self: center;
+        margin: 1% 0;
+    }
+
+    main :global(.single-item-button) {
+        width: 30%;
+        align-self: center;
+    }
+
     header {
         display: flex;
         justify-content: space-between;

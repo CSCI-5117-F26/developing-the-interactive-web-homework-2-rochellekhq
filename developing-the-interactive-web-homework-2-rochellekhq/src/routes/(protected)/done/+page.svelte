@@ -9,7 +9,9 @@
     <ul>
         {#each data.toDos as toDo}
             <li>
-                {toDo.text}
+                <span class = "task-title">
+                    {toDo.title}
+                </span>
                 <form method = "POST" action="?/undo">
                     <input type = 'hidden' name = "id" value = {toDo.id} />
                     <button type = "submit">Move to Incomplete</button>

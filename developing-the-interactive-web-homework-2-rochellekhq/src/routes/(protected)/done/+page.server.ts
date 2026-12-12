@@ -7,7 +7,7 @@ export const load: PageServerLoad = async({locals}) => {
     return {
         toDos: toDos.map((toDo) => ({
             id: toDo._id.toString(),
-            text: toDo.title,
+            title: toDo.title,
             done: toDo.complete,
             createdAt: toDo.createdAt.toISOString()
         }))
