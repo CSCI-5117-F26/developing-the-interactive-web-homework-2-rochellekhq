@@ -1,4 +1,3 @@
-import { redirect } from "@sveltejs/kit";
 import type { LayoutServerLoad } from "./$types";
 import { getUserToDos } from "#lib/server/repositories/todos.ts";
 
